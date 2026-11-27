@@ -1,12 +1,11 @@
 #include <iostream>
-#include <vector>
 #include <cstdlib>
 #include <ctime>
 using namespace std;
 
 int comparisons = 0;
 
-int partition(vector<int>& a, int low, int high)
+int partition(int a[], int low, int high)
 {
     int pivot = a[high];
     int i = low - 1;
@@ -26,14 +25,14 @@ int partition(vector<int>& a, int low, int high)
     return i + 1;
 }
 
-int randomPartition(vector<int>& a, int low, int high)
+int randomPartition(int a[], int low, int high)
 {
     int r = low + rand() % (high - low + 1);
     swap(a[r], a[high]);
     return partition(a, low, high);
 }
 
-void randomQuickSort(vector<int>& a, int low, int high)
+void randomQuickSort(int a[], int low, int high)
 {
     if (low < high)
     {
@@ -52,7 +51,7 @@ int main()
     cout << "Enter number of elements: ";
     cin >> n;
 
-    vector<int> a(n);
+    int* a = new int[n];
 
     cout << "Enter elements: ";
     for (int i = 0; i < n; i++)
@@ -61,10 +60,12 @@ int main()
     randomQuickSort(a, 0, n - 1);
 
     cout << "Sorted array: ";
-    for (int x : a)
-        cout << x << " ";
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
 
     cout << "\nNumber of comparisons: " << comparisons;
+
+    delete[] a;
 
     return 0;
 }
