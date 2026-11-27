@@ -1,5 +1,4 @@
 #include <iostream>
-#include <vector>
 #include <climits>
 using namespace std;
 
@@ -8,16 +7,21 @@ struct Edge
     int u, v, weight;
 };
 
-void bellmanFord(vector<Edge>& edges, int V, int source)
+void bellmanFord(Edge edges[], int V, int E, int source)
 {
-    vector<long long> dist(V, LLONG_MAX);
+    long long* dist = new long long[V];
+
+    for (int i = 0; i < V; i++)
+        dist[i] = LLONG_MAX;
 
     dist[source] = 0;
 
     for (int i = 1; i < V; i++)
     {
-        for (Edge e : edges)
+        for (int j = 0; j < E; j++)
         {
+            Edge e = edges[j];
+
             if (dist[e.u] != LLONG_MAX &&
                 dist[e.u] + e.weight < dist[e.v])
             {
@@ -27,12 +31,15 @@ void bellmanFord(vector<Edge>& edges, int V, int source)
     }
 
     // Detect negative weight cycle
-    for (Edge e : edges)
+    for (int j = 0; j < E; j++)
     {
+        Edge e = edges[j];
+
         if (dist[e.u] != LLONG_MAX &&
             dist[e.u] + e.weight < dist[e.v])
         {
             cout << "Negative weight cycle detected";
+            delete[] dist;
             return;
         }
     }
@@ -50,6 +57,8 @@ void bellmanFord(vector<Edge>& edges, int V, int source)
 
         cout << endl;
     }
+
+    delete[] dist;
 }
 
 int main()
@@ -59,7 +68,7 @@ int main()
     cout << "Enter vertices and edges: ";
     cin >> V >> E;
 
-    vector<Edge> edges(E);
+    Edge* edges = new Edge[E];
 
     cout << "Enter source, destination and weight:\n";
 
@@ -69,7 +78,9 @@ int main()
     cout << "Enter source vertex: ";
     cin >> source;
 
-    bellmanFord(edges, V, source);
+    bellmanFord(edges, V, E, source);
+
+    delete[] edges;
 
     return 0;
 }
