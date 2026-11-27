@@ -1,6 +1,7 @@
 #include <iostream>
-#include <climits>
 using namespace std;
+
+#define INF 99999
 
 struct Edge
 {
@@ -9,10 +10,10 @@ struct Edge
 
 void bellmanFord(Edge edges[], int V, int E, int source)
 {
-    long long* dist = new long long[V];
+    int* dist = new int[V];
 
     for (int i = 0; i < V; i++)
-        dist[i] = LLONG_MAX;
+        dist[i] = INF;
 
     dist[source] = 0;
 
@@ -22,7 +23,7 @@ void bellmanFord(Edge edges[], int V, int E, int source)
         {
             Edge e = edges[j];
 
-            if (dist[e.u] != LLONG_MAX &&
+            if (dist[e.u] != INF &&
                 dist[e.u] + e.weight < dist[e.v])
             {
                 dist[e.v] = dist[e.u] + e.weight;
@@ -35,7 +36,7 @@ void bellmanFord(Edge edges[], int V, int E, int source)
     {
         Edge e = edges[j];
 
-        if (dist[e.u] != LLONG_MAX &&
+        if (dist[e.u] != INF &&
             dist[e.u] + e.weight < dist[e.v])
         {
             cout << "Negative weight cycle detected";
@@ -50,7 +51,7 @@ void bellmanFord(Edge edges[], int V, int E, int source)
     {
         cout << i << "\t";
 
-        if (dist[i] == LLONG_MAX)
+        if (dist[i] == INF)
             cout << "INF";
         else
             cout << dist[i];
