@@ -1,5 +1,4 @@
 #include <iostream>
-#include <vector>
 using namespace std;
 
 const int t = 2;
@@ -7,23 +6,25 @@ const int t = 2;
 class BTreeNode
 {
 public:
-    vector<int> keys;
-    vector<BTreeNode*> child;
+    int keys[2 * t - 1];
+    BTreeNode* child[2 * t];
+    int n;
     bool leaf;
 
     BTreeNode(bool l)
     {
         leaf = l;
+        n = 0;
     }
 
     bool search(int k)
     {
         int i = 0;
 
-        while (i < keys.size() && k > keys[i])
+        while (i < n && k > keys[i])
             i++;
 
-        if (i < keys.size() && keys[i] == k)
+        if (i < n && keys[i] == k)
             return true;
 
         if (leaf)
@@ -37,34 +38,55 @@ public:
         BTreeNode* y = child[i];
         BTreeNode* z = new BTreeNode(y->leaf);
 
-        int mid = y->keys[t - 1];
+        z->n = t - 1;
 
-        z->keys.assign(y->keys.begin() + t, y->keys.end());
-        y->keys.resize(t - 1);
+        for (int j = 0; j < t - 1; j++)
+            z->keys[j] = y->keys[j + t];
 
         if (!y->leaf)
         {
-            z->child.assign(y->child.begin() + t, y->child.end());
-            y->child.resize(t);
+            for (int j = 0; j < t; j++)
+                z->child[j] = y->child[j + t];
         }
 
-        keys.insert(keys.begin() + i, mid);
-        child.insert(child.begin() + i + 1, z);
+        y->n = t - 1;
+
+        for (int j = n; j >= i + 1; j--)
+            child[j + 1] = child[j];
+
+        child[i + 1] = z;
+
+        for (int j = n - 1; j >= i; j--)
+            keys[j + 1] = keys[j];
+
+        keys[i] = y->keys[t - 1];
+        n++;
     }
 
     void insertNonFull(int k)
     {
-        int i = keys.size();
-
-        while (i > 0 && keys[i - 1] > k)
-            i--;
+        int i = n - 1;
 
         if (leaf)
-            keys.insert(keys.begin() + i, k);
+        {
+            while (i >= 0 && keys[i] > k)
+            {
+                keys[i + 1] = keys[i];
+                i--;
+            }
+
+            keys[i + 1] = k;
+            n++;
+        }
 
         else
         {
-            if (child[i]->keys.size() == 2 * t - 1)
+            while (i >= 0 && keys[i] > k)
+                i--;
+
+            i++;
+
+            if (child[i]->n == 2 * t - 1)
             {
                 splitChild(i);
 
@@ -84,11 +106,11 @@ class BTree
 public:
     void insert(int k)
     {
-        if (root->keys.size() == 2 * t - 1)
+        if (root->n == 2 * t - 1)
         {
             BTreeNode* s = new BTreeNode(false);
 
-            s->child.push_back(root);
+            s->child[0] = root;
             s->splitChild(0);
             root = s;
         }
