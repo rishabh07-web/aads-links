@@ -1,10 +1,9 @@
 #include <iostream>
-#include <vector>
 #include <cstdlib>
 #include <ctime>
 using namespace std;
 
-int partition(vector<int>& a, int low, int high)
+int partition(int a[], int low, int high)
 {
     int pivot = a[high];
     int i = low - 1;
@@ -22,14 +21,14 @@ int partition(vector<int>& a, int low, int high)
     return i + 1;
 }
 
-int randomPartition(vector<int>& a, int low, int high)
+int randomPartition(int a[], int low, int high)
 {
     int r = low + rand() % (high - low + 1);
     swap(a[r], a[high]);
     return partition(a, low, high);
 }
 
-int randomSelect(vector<int>& a, int low, int high, int i)
+int randomSelect(int a[], int low, int high, int i)
 {
     if (low == high)
         return a[low];
@@ -56,7 +55,7 @@ int main()
     cout << "Enter number of elements: ";
     cin >> n;
 
-    vector<int> a(n);
+    int* a = new int[n];
 
     cout << "Enter elements: ";
     for (int j = 0; j < n; j++)
@@ -68,11 +67,14 @@ int main()
     if (i < 1 || i > n)
     {
         cout << "Invalid rank";
+        delete[] a;
         return 0;
     }
 
     cout << "Required smallest element: "
          << randomSelect(a, 0, n - 1, i);
+
+    delete[] a;
 
     return 0;
 }
