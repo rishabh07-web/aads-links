@@ -1,9 +1,8 @@
 #include <iostream>
 #include <string>
-#include <vector>
 using namespace std;
 
-void computeLPS(string& pattern, vector<int>& lps)
+void computeLPS(string& pattern, int lps[])
 {
     int length = 0;
     int i = 1;
@@ -40,13 +39,13 @@ void KMP(string& text, string& pattern)
     if (m == 0)
         return;
 
-    vector<int> lps(m);
+    int* lps = new int[m];
 
     computeLPS(pattern, lps);
 
     cout << "LPS array: ";
-    for (int x : lps)
-        cout << x << " ";
+    for (int i = 0; i < m; i++)
+        cout << lps[i] << " ";
 
     cout << endl;
 
@@ -82,6 +81,8 @@ void KMP(string& text, string& pattern)
 
     if (!found)
         cout << "Pattern not found";
+
+    delete[] lps;
 }
 
 int main()
