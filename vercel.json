@@ -1,0 +1,39 @@
+{
+  "redirects": [
+    {
+      "source": "/1",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/1_randomized_quicksort.cpp",
+      "permanent": false
+    },
+    {
+      "source": "/2",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/2_randomized_select.cpp",
+      "permanent": false
+    },
+    {
+      "source": "/3",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/3_kruskal_mst.cpp",
+      "permanent": false
+    },
+    {
+      "source": "/4",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/4_bellman_ford.cpp",
+      "permanent": false
+    },
+    {
+      "source": "/5",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/5_kmp.cpp",
+      "permanent": false
+    },
+    {
+      "source": "/6",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/6_btree.cpp",
+      "permanent": false
+    },
+    {
+      "source": "/7",
+      "destination": "https://raw.githubusercontent.com/natyavidhan/college/master/sem%205/AADS/7_suffix_tree.cpp",
+      "permanent": false
+    }
+  ]
+}
